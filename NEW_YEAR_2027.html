@@ -1,0 +1,729 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Year 2027 ✨</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: white;
+    background: #070b20;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -50%;
+    z-index: -2;
+    background:
+        radial-gradient(circle at 20% 30%, #5426a8 0, transparent 30%),
+        radial-gradient(circle at 80% 70%, #075b91 0, transparent 35%),
+        radial-gradient(circle at 50% 50%, #17265d 0, transparent 40%);
+    animation: aurora 12s ease-in-out infinite alternate;
+}
+
+@keyframes aurora {
+    from { transform: translate(-3%, -2%) rotate(0deg); }
+    to { transform: translate(3%, 2%) rotate(8deg); }
+}
+
+#stars {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .2; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1.5); }
+}
+
+.screen {
+    min-height: 100vh;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    text-align: center;
+    animation: appear .7s ease;
+}
+
+.screen.active {
+    display: flex;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+    width: min(650px, 100%);
+    padding: 40px 30px;
+    border: 1px solid rgba(255,255,255,.17);
+    border-radius: 28px;
+    background: rgba(255,255,255,.08);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 20px 80px rgba(0,0,0,.3);
+}
+
+h1 {
+    font-size: clamp(2.3rem, 7vw, 4.5rem);
+    line-height: 1.1;
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, #fff, #8cecff, #d4a3ff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+h2 {
+    font-size: clamp(1.7rem, 5vw, 2.5rem);
+    margin-bottom: 18px;
+}
+
+p {
+    color: #d4dced;
+    line-height: 1.7;
+    margin: 12px 0;
+}
+
+input {
+    width: 100%;
+    padding: 16px;
+    margin: 22px 0 15px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 14px;
+    background: rgba(255,255,255,.1);
+    color: white;
+    font-size: 17px;
+    outline: none;
+    text-align: center;
+}
+
+input::placeholder {
+    color: #c1c8dc;
+}
+
+button {
+    border: none;
+    padding: 14px 25px;
+    border-radius: 14px;
+    color: #071126;
+    background: linear-gradient(100deg, #80eaff, #c7a1ff);
+    font-size: 16px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+    margin: 8px;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 8px 30px rgba(126,218,255,.3);
+}
+
+button:active {
+    transform: scale(.97);
+}
+
+.option {
+    display: block;
+    width: 100%;
+    margin: 12px 0;
+    color: white;
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.2);
+    font-weight: 500;
+}
+
+.option.selected {
+    border-color: #8cecff;
+    background: rgba(104,210,255,.2);
+}
+
+.feedback {
+    min-height: 55px;
+    margin: 18px 0;
+    color: #9deaff;
+    font-weight: 600;
+}
+
+.progress {
+    width: 100%;
+    height: 7px;
+    border-radius: 10px;
+    background: rgba(255,255,255,.15);
+    margin: 20px 0;
+    overflow: hidden;
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #70eaff, #c9a1ff);
+    transition: width .4s;
+}
+
+#gameArea {
+    position: relative;
+    height: 260px;
+    margin: 20px 0;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 20px;
+    background: rgba(0,0,0,.2);
+}
+
+.gameStar {
+    position: absolute;
+    border: none;
+    padding: 0;
+    margin: 0;
+    width: 42px;
+    height: 42px;
+    background: transparent;
+    color: #ffe68b;
+    font-size: 32px;
+    cursor: pointer;
+    animation: starPulse .8s infinite alternate;
+}
+
+@keyframes starPulse {
+    to { transform: scale(1.3) rotate(15deg); }
+}
+
+#gameStatus {
+    font-size: 20px;
+    color: #a5eaff;
+    font-weight: bold;
+}
+
+.bigYear {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    font-size: clamp(4rem, 17vw, 9rem);
+    font-weight: 900;
+    margin: 30px 0;
+    perspective: 500px;
+}
+
+.yearDigit {
+    color: white;
+    text-shadow: 0 0 30px #74dfff;
+}
+
+#yearLast {
+    display: inline-block;
+    color: #9deaff;
+    transition: transform .5s, color .5s;
+}
+
+#yearLast.changed {
+    transform: rotateX(360deg) scale(1.2);
+    color: #ffe58b;
+}
+
+#finale {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    background: #070b20;
+}
+
+#finale.show {
+    display: flex;
+    animation: finaleAppear 1s ease;
+}
+
+@keyframes finaleAppear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+#finaleContent {
+    position: relative;
+    z-index: 2;
+}
+
+#finale h1 {
+    font-size: clamp(3rem, 11vw, 7rem);
+}
+
+#finale h2 {
+    font-size: clamp(2rem, 7vw, 4rem);
+    color: #ffe58b;
+}
+
+#finale p {
+    font-size: 20px;
+}
+
+#fireworks {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#flash {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: white;
+    opacity: 0;
+    pointer-events: none;
+}
+
+#flash.active {
+    animation: flashEffect .8s ease-out forwards;
+}
+
+@keyframes flashEffect {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@media(max-width: 500px) {
+    .card { padding: 30px 18px; }
+    button { padding: 13px 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+<div id="flash"></div>
+
+<!-- SCREEN 1 -->
+<section class="screen active" id="screen1">
+    <div class="card">
+        <h1>✨ A New Beginning ✨</h1>
+        <h2>Before 2027 begins...</h2>
+        <p>First, tell me your name!</p>
+        <input id="nameInput" type="text" maxlength="30"
+               placeholder="Enter your name..." />
+        <p id="namePreview">Your 2027 adventure awaits.</p>
+        <button onclick="startExperience()">LET'S BEGIN →</button>
+    </div>
+</section>
+
+<!-- SCREEN 2 -->
+<section class="screen" id="screen2">
+    <div class="card">
+        <h1>The 2027 Quiz 🧠</h1>
+        <p>Let's see how well you know yourself!</p>
+        <div class="progress"><span id="quizProgress"></span></div>
+        <h2 id="question">Question 1</h2>
+        <div id="options"></div>
+        <div class="feedback" id="feedback"></div>
+        <button id="nextQuestion" onclick="nextQuestion()" disabled>
+            NEXT →
+        </button>
+    </div>
+</section>
+
+<!-- SCREEN 3 -->
+<section class="screen" id="screen3">
+    <div class="card">
+        <h1>⭐ Star Catcher ⭐</h1>
+        <p>Catch 5 stars before the 15-second timer ends!</p>
+        <p>Stars collected: <strong id="score">0</strong>/5</p>
+        <p id="timer">Time: 15</p>
+        <div id="gameArea"></div>
+        <div id="gameStatus">Ready? Let's go!</div>
+        <button id="gameStart" onclick="startGame()">START GAME</button>
+        <button id="gameContinue" onclick="showScreen(4)" hidden>
+            CONTINUE →
+        </button>
+    </div>
+</section>
+
+<!-- SCREEN 4 -->
+<section class="screen" id="screen4">
+    <div class="card">
+        <h1>Almost There! 🎆</h1>
+        <p>2026 is coming to an end...</p>
+        <div class="bigYear">
+            <span class="yearDigit">2</span>
+            <span class="yearDigit">0</span>
+            <span class="yearDigit">2</span>
+            <span class="yearDigit">6</span>
+        </div>
+        <p>Click the button 20 times to unlock the new year!</p>
+        <h2 id="clickCount">0 / 20</h2>
+        <div class="progress"><span id="clickProgress"></span></div>
+        <button onclick="countClick()">UNLOCK 2027 ✨</button>
+    </div>
+</section>
+
+<!-- FINALE -->
+<div id="finale">
+    <canvas id="fireworks"></canvas>
+    <div id="finaleContent">
+        <div class="bigYear">
+            <span class="yearDigit">2</span>
+            <span class="yearDigit">0</span>
+            <span class="yearDigit">2</span>
+            <span id="yearLast" class="yearDigit">7</span>
+        </div>
+        <h1>HAPPY NEW YEAR!</h1>
+        <h2 id="finalName">Welcome to 2027!</h2>
+        <p>May your year be filled with happiness, success and unforgettable memories.</p>
+        <button onclick="burstFireworks()">BURST MORE FIREWORKS 🎆</button>
+    </div>
+</div>
+
+<script>
+/* CREATE BACKGROUND STARS */
+const starsContainer = document.getElementById("stars");
+
+for (let i = 0; i < 100; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 3 + "s";
+    starsContainer.appendChild(star);
+}
+
+/* NAME ENTRY */
+let playerName = "Friend";
+
+document.getElementById("nameInput").addEventListener("input", function() {
+    const name = this.value.trim();
+    document.getElementById("namePreview").textContent =
+        name ? `Get ready, ${name}! Your 2027 adventure awaits.` :
+        "Your 2027 adventure awaits.";
+});
+
+document.getElementById("nameInput").addEventListener("keydown", function(e) {
+    if (e.key === "Enter") startExperience();
+});
+
+function startExperience() {
+    playerName = document.getElementById("nameInput").value.trim() || "Friend";
+    showScreen(2);
+    renderQuestion();
+}
+
+/* SCREEN NAVIGATION */
+function showScreen(number) {
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById("screen" + number).classList.add("active");
+}
+
+/* QUIZ */
+const questions = [
+    {
+        question: "What's your biggest goal for 2027?",
+        options: [
+            ["Become successful 🚀", "Ambition detected. 2027 better be ready!"],
+            ["Travel the world 🌍", "Passport energy activated!"],
+            ["Make amazing memories 📸", "A year worth remembering. Excellent choice!"],
+            ["Just survive school/work 😂", "Honestly, the most relatable answer."]
+        ]
+    },
+    {
+        question: "What's your 2027 personality?",
+        options: [
+            ["Main character energy 😎", "The spotlight is officially yours."],
+            ["Calm and peaceful 🧘", "Protecting your peace. Smart move!"],
+            ["Chaotic but fun 🤪", "2027 might need a warning label."],
+            ["Mysterious ✨", "Nobody knows what you're planning..."]
+        ]
+    },
+    {
+        question: "What are you leaving behind in 2026?",
+        options: [
+            ["Bad habits 👋", "A fresh start. We love to see it!"],
+            ["Procrastination ⏰", "Let's hope future-you agrees!"],
+            ["Overthinking 🧠", "Less stress, more living."],
+            ["Nothing. 2026 was iconic 😭", "A loyal legend. Respect."]
+        ]
+    }
+];
+
+let questionIndex = 0;
+let selectedAnswer = false;
+
+function renderQuestion() {
+    selectedAnswer = false;
+
+    const q = questions[questionIndex];
+    document.getElementById("question").textContent = q.question;
+    document.getElementById("feedback").textContent = "";
+    document.getElementById("nextQuestion").disabled = true;
+
+    document.getElementById("quizProgress").style.width =
+        (questionIndex / questions.length * 100) + "%";
+
+    const optionsContainer = document.getElementById("options");
+    optionsContainer.innerHTML = "";
+
+    q.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.className = "option";
+        button.textContent = option[0];
+
+        button.onclick = () => {
+            if (selectedAnswer) return;
+
+            selectedAnswer = true;
+
+            document.querySelectorAll(".option").forEach(b => {
+                b.classList.remove("selected");
+            });
+
+            button.classList.add("selected");
+            document.getElementById("feedback").textContent = option[1];
+            document.getElementById("nextQuestion").disabled = false;
+        };
+
+        optionsContainer.appendChild(button);
+    });
+}
+
+function nextQuestion() {
+    if (!selectedAnswer) return;
+
+    questionIndex++;
+
+    if (questionIndex >= questions.length) {
+        showScreen(3);
+    } else {
+        renderQuestion();
+    }
+}
+
+/* STAR CATCHER GAME */
+let score = 0;
+let timeLeft = 15;
+let gameTimer = null;
+let gameRunning = false;
+
+function startGame() {
+    clearInterval(gameTimer);
+    score = 0;
+    timeLeft = 15;
+    gameRunning = true;
+
+    document.getElementById("score").textContent = score;
+    document.getElementById("timer").textContent = "Time: 15";
+    document.getElementById("gameStatus").textContent = "Catch those stars!";
+    document.getElementById("gameStart").hidden = true;
+    document.getElementById("gameContinue").hidden = true;
+
+    spawnStar();
+
+    gameTimer = setInterval(() => {
+        timeLeft--;
+        document.getElementById("timer").textContent = "Time: " + timeLeft;
+
+        if (timeLeft <= 0) {
+            endGame(false);
+        }
+    }, 1000);
+}
+
+function spawnStar() {
+    if (!gameRunning) return;
+
+    const area = document.getElementById("gameArea");
+    area.innerHTML = "";
+
+    const star = document.createElement("button");
+    star.className = "gameStar";
+    star.textContent = "★";
+
+    star.style.left = Math.random() * (area.clientWidth - 45) + "px";
+    star.style.top = Math.random() * (area.clientHeight - 45) + "px";
+
+    star.onclick = () => {
+        if (!gameRunning) return;
+
+        score++;
+        document.getElementById("score").textContent = score;
+
+        if (score >= 5) {
+            endGame(true);
+        } else {
+            spawnStar();
+        }
+    };
+
+    area.appendChild(star);
+}
+
+function endGame(won) {
+    gameRunning = false;
+    clearInterval(gameTimer);
+
+    document.getElementById("gameArea").innerHTML = "";
+    document.getElementById("gameStatus").textContent = won
+        ? "YOU DID IT! ⭐ Star collector champion!"
+        : "Time's up! Nice try. You're still going to 2027!";
+
+    document.getElementById("gameStart").hidden = false;
+    document.getElementById("gameStart").textContent = "PLAY AGAIN";
+    document.getElementById("gameContinue").hidden = false;
+}
+
+/* 20-CLICK CHALLENGE */
+let clicks = 0;
+
+function countClick() {
+    clicks++;
+
+    document.getElementById("clickCount").textContent = clicks + " / 20";
+    document.getElementById("clickProgress").style.width =
+        (clicks / 20 * 100) + "%";
+
+    if (clicks >= 20) {
+        launchFinale();
+    }
+}
+
+/* NEW YEAR FINALE */
+let finaleStarted = false;
+
+function launchFinale() {
+    if (finaleStarted) return;
+    finaleStarted = true;
+
+    const flash = document.getElementById("flash");
+    const finale = document.getElementById("finale");
+
+    /*
+       IMPORTANT:
+       The year becomes 2027 immediately when the flash starts.
+       No extra click and no delayed year change.
+    */
+    flash.classList.remove("active");
+    void flash.offsetWidth;
+
+    document.getElementById("yearLast").textContent = "7";
+    document.getElementById("yearLast").classList.add("changed");
+    document.getElementById("finalName").textContent =
+        "Welcome to 2027, " + playerName + "!";
+
+    finale.classList.add("show");
+    flash.classList.add("active");
+
+    startFireworks();
+}
+
+/* FIREWORKS */
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let fireworksAnimation = null;
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+function createFirework(x, y) {
+    const colors = ["#ffdc72", "#80eaff", "#ff8bd1", "#b99aff", "#ffffff"];
+
+    for (let i = 0; i < 75; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 5 + 1;
+
+        particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 1,
+            color: colors[Math.floor(Math.random() * colors.length)]
+        });
+    }
+}
+
+function startFireworks() {
+    if (fireworksAnimation) return;
+
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        if (Math.random() < 0.07) {
+            createFirework(
+                Math.random() * canvas.width,
+                Math.random() * canvas.height * 0.65
+            );
+        }
+
+        particles.forEach((p, index) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.035;
+            p.life -= 0.012;
+
+            ctx.globalAlpha = Math.max(p.life, 0);
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (p.life <= 0) particles.splice(index, 1);
+        });
+
+        ctx.globalAlpha = 1;
+        fireworksAnimation = requestAnimationFrame(animate);
+    }
+
+    animate();
+}
+
+function burstFireworks() {
+    for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+            createFirework(
+                Math.random() * canvas.width,
+                Math.random() * canvas.height * 0.7
+            );
+        }, i * 250);
+    }
+}
+</script>
+
+</body>
+</html>
